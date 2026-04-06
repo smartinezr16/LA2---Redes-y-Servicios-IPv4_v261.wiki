@@ -358,3 +358,40 @@ La integración del controlador de LAN inalámbrica (WLC-3504) con puntos de acc
 
 #### 5. Validación del Flujo de Datos y Resolución de Nombres
 Finalmente, la resolución exitosa de nombres de dominio mediante DNS y el acceso al servidor Web validan que el enrutamiento inter-vlan y las rutas estáticas predeterminadas están correctamente convergidas. La bidireccionalidad del tráfico confirma que las tablas de traducción (NAT) y las tablas de enrutamiento en los routers ISP operan en armonía, garantizando que el diseño propuesto cumple satisfactoriamente con todos los requerimientos funcionales y de conectividad exigidos.
+
+## 8. Uso y Consultas a la Inteligencia Artificial (IA)
+
+En el desarrollo de este laboratorio, se utilizó la Inteligencia Artificial como una herramienta de consultoría técnica especializada para la configuración de dispositivos y la resolución de errores en el entorno de simulación **Cisco Packet Tracer**.
+
+### 8.1. Estrategia de Uso de la IA en el Laboratorio
+La IA funcionó como un asistente técnico de redes enfocado en:
+1. **Validación de VLSM:** Verificación de cálculos de subredes para asegurar el soporte de los 1022 hosts requeridos.
+2. **Troubleshooting de Comandos:** Identificación y corrección de errores de sintaxis en el CLI de Routers y Switches.
+3. **Lógica de Enrutamiento:** Consultoría sobre el flujo de paquetes entre interfaces lógicas (Subinterfaces) y físicas.
+
+### 8.2. Consultas Técnicas Realizadas (Log de Consultas)
+A continuación, se listan las consultas clave realizadas para asegurar el éxito técnico de la topología:
+
+1. ¿Cómo configuro una subinterfaz en un router 2811 para que reconozca la VLAN 30?
+2. Comando exacto para encapsulamiento dot1Q en una interfaz FastEthernet.
+3. ¿Por qué el servidor DHCP no entrega IPs a una VLAN diferente a la suya?
+4. ¿Cómo se aplica el comando `ip helper-address` para que el broadcast DHCP salte el router?
+5. ¿Qué comando uso para ver si un puerto de switch está funcionando realmente como Trunk?
+6. Diferencia entre `switchport mode access` y `switchport mode trunk` en la práctica.
+7. ¿Cómo configuro NAT con sobrecarga (PAT) para que toda la red privada salga por una sola IP pública?
+8. ¿Cuál es el comando para definir qué interfaz es `ip nat inside` y cuál es `outside`?
+9. ¿Cómo crear una lista de acceso (ACL) estándar para permitir el tráfico de NAT?
+10. ¿Qué comando me muestra la tabla de traducciones de NAT activa en el router?
+11. ¿Cómo configuro una ruta estática predeterminada hacia la IP del ISP?
+12. ¿Por qué mi PC no hace ping al Gateway si la IP y la máscara están bien puestas?
+13. ¿Cómo configurar el direccionamiento IP de gestión en un WLC 3504?
+14. ¿Cómo asociar un SSID inalámbrico a una VLAN específica dentro del WLC?
+15. ¿Qué comando uso en el router para verificar que la ruta por defecto está activa?
+16. ¿Cómo cambiar la VLAN nativa en un switch para evitar errores de mismatch?
+17. ¿Cómo habilitar el servicio DNS en un servidor genérico de Packet Tracer?
+18. ¿Cómo configurar el registro tipo 'A' para el dominio sdm.net en el servidor DNS?
+19. ¿Qué comando de diagnóstico uso en la PC para ver si el DNS está resolviendo la IP?
+20. ¿Cómo forzar la actualización de la IP por DHCP en una Laptop inalámbrica?
+
+### 8.3. Impacto Técnico
+La integración de la IA permitió optimizar el proceso de configuración en el simulador, resolviendo cuellos de problemas técnicos asegurando que cada protocolo (NAT, DHCP, 802.1Q) funcionara según los estándares de conectividad exigidos.
