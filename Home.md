@@ -9,14 +9,16 @@
 ---
 
 # 1. Síntesis de la metodología seguida para el montaje
+Una red SOHO se define como una infraestructura de telecomunicaciones diseñada específicamente para entornos de pequeña escala, como oficinas locales o espacios de trabajo en el hogar. A diferencia de las redes domésticas convencionales, una configuración SOHO busca equilibrar la simplicidad operativa con un rendimiento de nivel empresarial.
+
+Según los principios de conectividad moderna, establecer una red de este tipo implica la integración estratégica de hardware (routers, switches y puntos de acceso) para facilitar el intercambio de recursos, la gestión de bases de datos y la comunicación fluida entre dispositivos cableados e inalámbricos. El éxito de estas redes radica en su capacidad para ofrecer seguridad y escalabilidad, permitiendo que un número creciente de usuarios finales acceda a servicios externos y locales de manera concurrente y estable [1].
 
 La implementación de la topología **SOHO (Small Office Home Office)** se llevó a cabo siguiendo una metodología estructurada en cinco fases consecutivas, asegurando que cada nivel de la red fuera funcional antes de avanzar al siguiente.
 <img width="1550" height="691" alt="image" src="https://github.com/user-attachments/assets/c9aa4dee-d8bc-4d2c-8829-6adacb07a245" />
 
-
 ---
 
-### Fase I: Montaje Físico y Estructura de Capa 2 (Conmutación)
+### Fase I: Montaje Físico y Estructura de Capa 2
 El proceso inició con la disposición de los dispositivos según el diagrama topológico. Se establecieron las conexiones utilizando cableado de cobre directo para estaciones finales y cables seriales para la interconexión de la WAN.
 
 * **Segmentación por VLANs:** Se crearon las redes virtuales (**VLAN 30, 50, 65 y 99**) en los switches para organizar el tráfico por departamentos (Invitados, Gestión y Administración).
@@ -52,6 +54,9 @@ Para integrar la movilidad en la oficina, se implementó un sistema Wi-Fi corpor
 <img width="1128" height="597" alt="image" src="https://github.com/user-attachments/assets/11faa722-e7be-4e22-b4c9-72a73d35179f" />
 
 ### Fase V: Traducción de Direcciones y Verificación Final
+
+La Traducción de Direcciones de Red (NAT) es una función de los routers de borde que permite a múltiples dispositivos en una red privada acceder a Internet utilizando una única dirección IP pública. Según la arquitectura de Cisco, este proceso actúa como un intermediario que traduce las direcciones locales en globales, conservando el limitado espacio de direccionamiento IPv4. Además de optimizar el uso de IPs, NAT proporciona una capa de seguridad esencial al ocultar la topología interna y las direcciones IP de los hosts ante redes externas, permitiendo un flujo bidireccional de datos controlado y eficiente [2].
+
 El último paso técnico consistió en la configuración del **NAT (Network Address Translation)**.
 
 * **NAT/PAT:** Se habilitó la traducción de direcciones por puerto para que toda la red interna pudiera navegar en Internet usando una única dirección pública.
@@ -69,7 +74,9 @@ El último paso técnico consistió en la configuración del **NAT (Network Addr
 En esta sección se presentan los datos técnicos finales y las pruebas de conectividad que validan el cumplimiento de los requerimientos del proyecto.
 
 ### 2.1. Validación de Direccionamiento Dinámico (VLSM)
-Se verificó que los pools de DHCP asignan correctamente las máscaras de subred de longitud variable. Las VLANs 30 y 50 recibieron satisfactoriamente direccionamiento para redes de hasta 1022 hosts (/22) 255.255.252.0.
+La técnica de VLSM (Variable Length Subnet Mask) permite dividir un espacio de direccionamiento IP en subredes de diferentes tamaños, adaptándose a la cantidad específica de hosts requeridos por cada segmento. A diferencia del subneteo tradicional, VLSM optimiza la jerarquía de la red al permitir el uso de múltiples máscaras dentro de una misma dirección base. Esta flexibilidad es fundamental para reducir el desperdicio de direcciones IP utilizables, facilitando la creación de redes escalables y eficientes donde segmentos de alta densidad (como invitados) y enlaces punto a punto pueden coexistir sin agotar el direccionamiento disponible [3].
+
+En la practica se verificó que los pools de DHCP asignan correctamente las máscaras de subred de longitud variable. Las VLANs 30 y 50 recibieron satisfactoriamente direccionamiento para redes de hasta 1022 hosts (/22) 255.255.252.0.
 
 <img width="810" height="287" alt="image" src="https://github.com/user-attachments/assets/46c470de-aef0-4751-af4b-a429a1bc354e" />
 
@@ -155,9 +162,11 @@ Al ejecutar `ipconfig` en una estación de trabajo de la VLAN 30, se valida que 
 
 ### 3.3. Verificación de creación y configuración de VLANs
 
+Una VLAN es una segmentación lógica de una red física que permite agrupar dispositivos según su función y no por su ubicación geográfica en los puertos del switch. Según los estándares de configuración en dispositivos Cisco, el uso de VLANs optimiza el rendimiento de la red al reducir el tráfico de difusión (broadcast) y aumenta la seguridad al aislar dominios de colisión específicos. Mediante la creación de interfaces virtuales y la asignación de puertos en modo acceso o troncal (estándar 802.1Q), se garantiza que los datos de diferentes departamentos, como invitados o gestión, fluyan de manera independiente y controlada dentro de una misma infraestructura física [4].
+
 La segmentación de red es el pilar de la seguridad y eficiencia en esta topología SOHO. Para validar que los dominios de difusión (broadcast domains) han sido creados correctamente, se consultó la base de datos de VLANs en el switch principal.
 
-#### A. Comando CISCO utilizado
+#### A. Comando CISCO utilizado [5]
 Para esta verificación se utilizó el comando: **`show vlan brief`**.
 Este comando es el estándar en dispositivos Cisco para confirmar:
 1. El ID numérico de la VLAN.
@@ -199,6 +208,7 @@ Se confirma que el host puede alcanzar el punto de salida de su red local.
 
 **Prueba Inter-VLAN (PC2 a PC3):**
 Se valida que el tráfico cruza exitosamente entre la VLAN de Gestión y la VLAN de Invitados a través del router R_SOHO.
+
 <img width="499" height="336" alt="image" src="https://github.com/user-attachments/assets/d748f9d6-04d4-4c3f-baad-1d5ea31dc620" />
 
 ### 3.5. Resolución de Problemas y Protocolo Spanning Tree (STP)
@@ -211,6 +221,8 @@ Durante las pruebas de conectividad (Punto 8), se identificó una incidencia en 
 * **Resultado:** Se restauró la conectividad total mediante FQDN.
 
 #### B. Verificación del Protocolo STP
+El Protocolo Spanning-Tree Protocol (STP) es una tecnología de Capa 2 diseñada para prevenir la formación de bucles lógicos en redes con topologías redundantes. Según los estándares de Cisco, este protocolo asegura un único camino libre de ciclos entre los nodos de la infraestructura al deshabilitar de forma dinámica los puertos de los switches que puedan generar tormentas de difusión (broadcast storms). Al establecer un Root Bridge o puente raíz, el algoritmo de STP calcula la ruta más eficiente hacia el destino; en caso de que un enlace principal falle, el protocolo reconfigura automáticamente la red habilitando los puertos de reserva, garantizando así la alta disponibilidad y la integridad del tráfico de datos [6].
+
 Para evitar bucles de red en la capa 2, se verificó la operación de **Spanning Tree Protocol**.
 
 * **Comando CISCO utilizado:** `show spanning-tree`
@@ -221,7 +233,9 @@ Para evitar bucles de red en la capa 2, se verificó la operación de **Spanning
 
 ### 3.6. Verificación de Gestión Remota (Telnet)
 
-Para garantizar la administración centralizada de la infraestructura sin necesidad de acceso físico, se habilitó el protocolo Telnet en las líneas virtuales del router y los switches.
+El protocolo Telnet es un estándar de red diseñado para establecer una conexión remota entre un cliente y un servidor, permitiendo la administración de dispositivos a través de una interfaz de terminal virtual. Según los lineamientos técnicos de IBM, este protocolo opera sobre el modelo TCP/IP y facilita el acceso bidireccional de 8 bits para la ejecución de comandos en nodos distantes. En el contexto de la administración de redes, Telnet es una herramienta fundamental para la configuración y monitoreo de routers y switches desde una ubicación centralizada, simplificando las tareas de mantenimiento de la infraestructura sin necesidad de una conexión física directa al puerto de consola [7].
+
+Para garantizar la administración centralizada de la infraestructura sin necesidad de acceso físico, se habilitó el protocolo Telnet en las líneas virtuales del router **R SOHO**.
 
 #### A. Comando TCP/IP utilizado
 El comando utilizado en el terminal del host es: **`telnet 192.168.65.1`** hacia R_SOHO.
@@ -395,3 +409,19 @@ A continuación, se listan las consultas clave realizadas para asegurar el éxit
 
 ### 8.3. Impacto Técnico
 La integración de la IA permitió optimizar el proceso de configuración en el simulador, resolviendo cuellos de problemas técnicos asegurando que cada protocolo (NAT, DHCP, 802.1Q) funcionara según los estándares de conectividad exigidos.
+
+## 9. Referencias
+
+[1] Versitron. (s.f.). SOHO Networks Unveiled: How to Establish and Configure Yours. Recuperado de https://www.versitron.com/blogs/post/soho-networks-unveiled-how-to-establish-and-configure-yours
+
+[2] Cisco. (s.f.). What Is Network Address Translation (NAT)?. Recuperado de https://www.cisco.com/site/us/en/learn/topics/networking/what-is-network-address-translation-nat.html
+
+[3] EclassVirtual. (s.f.). VLSM: Optimizando la gestión de direcciones IP en redes. Recuperado de https://eclassvirtual.com/vlsm-optimizando-la-gestion-de-direcciones-ip-en-redes/
+
+[4] NetCloud Engineering. (s.f.). Configuración VLAN Cisco Switch. Recuperado de https://netcloudengineering.com/configuracion-vlan-cisco-switch/
+
+[5] CCNA desde Cero. (s.f.). Configuración de VLAN en Switches Cisco. Recuperado de https://ccnadesdecero.es/configuracion-vlan/
+
+[6] Cisco. (s.f.). Configuring Spanning Tree Protocol (STP). Recuperado de https://www.cisco.com/en/US/docs/switches/metro/me3600x_3800x/trash/swstp.html
+
+[7] IBM. (s.f.). Protocolo Telnet. Recuperado de https://www.ibm.com/docs/es/aix/7.1.0?topic=protocols-telnet-protocol
